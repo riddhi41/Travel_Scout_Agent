@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talent Market Scout</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/style.css">
+<script src="/landscape.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><nav>
+  <a href="/" class="brand"><img width="35" src="mark.svg" alt="">Scout</a>
+  <div class="nav-actions">
+    <button id="history"><i data-icon="History"></i>Brief history</button>
+    <span class="divider"></span>
+    <button id="source"><i data-icon="Database"></i><span>Snapshot</span><i data-icon="ChevronDown"></i></button>
+  </div>
+</nav></header>
+<main id="home">
+  <div id="landscape" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="intro">
+      <h1>Talent Market <em>Scout</em></h1>
+      <p>Explore hiring demand, salary ranges, and top skills for any role.</p>
+    </div>
+    <form id="request" class="card">
+      <div class="form-heading"><h2>Hiring request</h2><button type="reset" class="quiet"><i data-icon="RotateCcw"></i>Reset</button></div>
+      <div class="fields two">
+        <label>Job title<span class="control"><i data-icon="BriefcaseBusiness"></i><input name="role" maxlength="120" placeholder="e.g. Product Manager" required></span></label>
+        <label>Location<span class="control"><i data-icon="MapPin"></i><input name="location" maxlength="100" placeholder="e.g. San Francisco" required></span></label>
+      </div>
+      <div class="fields three">
+        <label>Seniority<span class="control"><select name="seniority"><option>Any level</option><option>Entry</option><option>Mid</option><option>Senior</option><option>Lead</option></select><i data-icon="ChevronDown"></i></span></label>
+        <label>Workplace<span class="control"><select name="workplace"><option>Any type</option><option>On-site</option><option>Hybrid</option><option>Remote</option></select><i data-icon="ChevronDown"></i></span></label>
+        <label>Currency<span class="control"><select name="currency"><option value="USD">USD ($)</option><option value="INR">INR (₹)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option><option>CAD</option><option>AUD</option><option>NZD</option><option>SGD</option><option>KRW</option><option>SAR</option></select><i data-icon="ChevronDown"></i></span></label>
+      </div>
+      <div class="actions">
+        <label class="switch"><input type="checkbox" name="review" role="switch"><span></span>Review search plan first</label>
+        <button class="primary"><i data-icon="Sparkles"></i>Generate brief</button>
+      </div>
+    </form>
+    <section class="samples">
+      <h2>Sample briefs</h2>
+      <div class="two fields">
+        <button class="example" data-case="clear"><img src="/sf.svg" alt=""><span><b>Product Manager</b><small>San Francisco, CA</small></span><i data-icon="ArrowUpRight"></i></button>
+        <button class="example" data-case="ambiguous"><img src="/ny.svg" alt=""><span><b>Software Engineer</b><small>New York, NY</small></span><i data-icon="ArrowUpRight"></i></button>
+      </div>
+    </section>
+    <footer id="foot"></footer>
+  </div>
+</main>
+<main id="result" class="wrap" hidden></main>
+<dialog id="modal"></dialog>
+<div role="status" id="toast" hidden></div>
+</body>
+</html>
