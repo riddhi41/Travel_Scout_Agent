@@ -1,0 +1,686 @@
+{
+  "role": "Software Engineer",
+  "location": "New York",
+  "summary": "The search found 36 matching postings for Software Engineer in New York across 5 known employers. 2 appeared in the past week. The middle half of comparable salary midpoints falls between USD 259,625 and 355,500 a year.",
+  "insights": [
+    {
+      "dimension": "Demand",
+      "finding": "36 matching postings, 2 published in the last 7 days. Top employers include OpenAI (9), Perplexity (9), Ramp (8).",
+      "confidence": "High",
+      "postings": 36
+    },
+    {
+      "dimension": "Compensation",
+      "finding": "30 of 36 postings show pay (83.3%). Median annual midpoint is USD 312,500. The middle 50% span 259,625–355,500.",
+      "confidence": "High",
+      "postings": 30
+    },
+    {
+      "dimension": "Skills",
+      "finding": "Most cited skills include Infrastructure (27), Python (12), Go (11), Distributed systems (10), TypeScript (9).",
+      "confidence": "High",
+      "postings": 36
+    }
+  ],
+  "employers": {
+    "OpenAI": 9,
+    "Perplexity": 9,
+    "Ramp": 8,
+    "Notion": 6,
+    "Cohere": 4
+  },
+  "posted_last_7_days": 2,
+  "pay": {
+    "currency": "USD",
+    "period": "year",
+    "disclosed": 30,
+    "disclosure_pct": 83.3,
+    "comparable": 30,
+    "p25": 259625,
+    "median": 312500,
+    "p75": 355500
+  },
+  "skills": {
+    "Infrastructure": 27,
+    "Python": 12,
+    "Go": 11,
+    "Distributed systems": 10,
+    "TypeScript": 9
+  },
+  "recommendations": {
+    "title": "Software Engineer",
+    "salary_band": "USD 259,625–355,500 per year",
+    "skills": [
+      "Infrastructure",
+      "Python",
+      "Go"
+    ]
+  },
+  "outlook": {
+    "rating": "Competitive",
+    "reason": "36 ads across 5 employers suggest competing demand."
+  },
+  "run_notes": {
+    "original": {
+      "role": "Engineer",
+      "location": "New York",
+      "seniority": "Any level",
+      "workplace": "Any type",
+      "currency": "USD",
+      "review": false,
+      "mode": "snapshot"
+    },
+    "questions": [
+      {
+        "field": "role",
+        "question": "Which specific role do you need, such as Software Engineer or Civil Engineer?",
+        "answer": "Software Engineer"
+      }
+    ],
+    "plan": {
+      "titles": [
+        "Software Engineer",
+        "Software Developer",
+        "Application Engineer"
+      ],
+      "location": "New York",
+      "days": 30,
+      "target": 25
+    },
+    "searches": [
+      {
+        "titles": [
+          "Software Engineer"
+        ],
+        "days": 30,
+        "total": 13
+      },
+      {
+        "titles": [
+          "Software Engineer",
+          "Software Developer",
+          "Application Engineer"
+        ],
+        "days": 60,
+        "total": 36
+      }
+    ],
+    "source": "Ashby snapshot",
+    "as_of": "2026-12-12",
+    "analysed": 36,
+    "assumptions": [
+      "Only seven Ashby boards are covered. Multi-location ranges may span several pay zones.",
+      "Rule-based title matching and keyword analysis. No model was used.",
+      "Counts cover matching ads, not all vacancies or available candidates.",
+      "Pay uses complete base ranges in the selected currency. Hourly × 2,080, weekly × 52, monthly × 12. No FX conversion.",
+      "Skills are mentions, counted once per posting. Similar ads with the same employer, title and location are collapsed."
+    ]
+  },
+  "evidence": [
+    {
+      "url": "https://jobs.ashbyhq.com/ramp/be75224c-854c-4a55-9da5-62ca2dcc09df",
+      "title": "Software Engineer, International",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ), New York City, NY, USA",
+      "published": "2026-12-10",
+      "salary": "USD 204000.0–280000.0 / 1 YEAR",
+      "annual_midpoint": 242000.0,
+      "skills": [
+        "Distributed systems",
+        "Infrastructure"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/notion/6cc63b00-3a79-4f34-ae85-7b7283ecbf1d",
+      "title": "Software Engineer, Infrastructure Security",
+      "employer": "Notion",
+      "location": "San Francisco, California, United States | New York, United States",
+      "published": "2026-12-07",
+      "salary": null,
+      "annual_midpoint": null,
+      "skills": [
+        "Amazon Web Services",
+        "Infrastructure"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/openai/d7dfc19d-e508-4522-91fa-e31c3b612a47",
+      "title": "Full-Stack Software Engineer, Child Safety Tools & Systems",
+      "employer": "OpenAI",
+      "location": "San Francisco, California, United States | New York City, New York, United States",
+      "published": "2026-12-04",
+      "salary": "USD 266000.0–445000.0 / 1 YEAR",
+      "annual_midpoint": 355500.0,
+      "skills": [
+        "Data pipelines",
+        "Infrastructure",
+        "Kafka",
+        "Python",
+        "SQL",
+        "Spark",
+        "TypeScript"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/notion/17338911-9313-4146-90f5-abd9fa5a17b0",
+      "title": "Software Engineer, Trust & Safety",
+      "employer": "Notion",
+      "location": "San Francisco, California, United States | New York, United States",
+      "published": "2026-12-03",
+      "salary": null,
+      "annual_midpoint": null,
+      "skills": [
+        "Data analysis",
+        "LLMs",
+        "Machine learning",
+        "Node.js",
+        "PostgreSQL",
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/Perplexity/b36dddf5-83e6-465a-8009-01c32e284c44",
+      "title": "Member of Technical Staff (Software Engineer, Privacy)",
+      "employer": "Perplexity",
+      "location": "Remote (United States), California, United States | San Francisco, California, United States | New York City, New York, United States",
+      "published": "2026-12-03",
+      "salary": "USD 220000.0–405000.0 / 1 YEAR",
+      "annual_midpoint": 312500.0,
+      "skills": [
+        "Amazon Web Services",
+        "Analytics",
+        "Go",
+        "Python",
+        "SQL",
+        "TypeScript"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/openai/3b34eb10-25b0-4a97-bd6d-05fc90ad4981",
+      "title": "Frontend Software Engineer, Dots",
+      "employer": "OpenAI",
+      "location": "New York City, New York, United States",
+      "published": "2026-12-02",
+      "salary": "USD 347000.0–385000.0 / 1 YEAR",
+      "annual_midpoint": 366000.0,
+      "skills": [
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/notion/c777ed1e-e23f-4b76-bc21-039aaf06c1de",
+      "title": "Staff Software Engineer, AI Agents",
+      "employer": "Notion",
+      "location": "San Francisco, California, United States | New York, United States",
+      "published": "2026-11-25",
+      "salary": null,
+      "annual_midpoint": null,
+      "skills": [
+        "Roadmap"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/Perplexity/9e738c21-f2ab-49d7-b545-b519bb2cf8ae",
+      "title": "Member of Technical Staff (Software Engineer, SPACE - Sandbox Platform)",
+      "employer": "Perplexity",
+      "location": "San Francisco, California, United States | New York City, New York, United States",
+      "published": "2026-11-23",
+      "salary": "USD 220000.0–405000.0 / 1 YEAR",
+      "annual_midpoint": 312500.0,
+      "skills": [
+        "Amazon Web Services",
+        "Distributed systems",
+        "Infrastructure",
+        "Kubernetes",
+        "Linux",
+        "System design"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/ramp/3cfbf693-58e3-423f-87a8-a93dbd0839b0",
+      "title": "Software Engineer, Backend, AI Ventures",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ), New York City, NY, USA",
+      "published": "2026-11-17",
+      "salary": "USD 204000.0–330000.0 / 1 YEAR",
+      "annual_midpoint": 267000.0,
+      "skills": [
+        "Go-to-market",
+        "Infrastructure"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/openai/60f8bcbc-3ca5-42f4-a73b-e864a6340a16",
+      "title": "Full Stack Software Engineer, DotCom",
+      "employer": "OpenAI",
+      "location": "San Francisco, California, United States | New York City, New York, United States",
+      "published": "2026-11-17",
+      "salary": "USD 347000.0–385000.0 / 1 YEAR",
+      "annual_midpoint": 366000.0,
+      "skills": [
+        "Analytics",
+        "CSS",
+        "Experimentation",
+        "JavaScript",
+        "React"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/cohere/c4192057-43fa-45c9-a40e-6f29131bf11d",
+      "title": "Staff Software Engineer, Data Infrastructure",
+      "employer": "Cohere",
+      "location": "United States, San Francisco, California | San Francisco, California, United States | Canada | New York, United States | Ottawa, Ontario, Canada | Toronto, Ontario, Canada | Montreal, Quebec, Canada",
+      "published": "2026-11-16",
+      "salary": "USD 245000.0–335000.0 / 1 YEAR",
+      "annual_midpoint": 290000.0,
+      "skills": [
+        "Go",
+        "Infrastructure",
+        "Kubernetes",
+        "Python",
+        "Roadmap"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/ramp/6e717b06-6613-42ad-a1ee-f852a305fa37",
+      "title": "Software Engineer, Fullstack, Spend Controls",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ), New York City, NY, USA",
+      "published": "2026-11-13",
+      "salary": "USD 172000.0–240000.0 / 1 YEAR",
+      "annual_midpoint": 206000.0,
+      "skills": [
+        "Infrastructure"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/Perplexity/b23d83e3-add8-48ea-b16e-65a956d1192c",
+      "title": "Member of Technical Staff (Software Engineer, Cybersecurity Products)",
+      "employer": "Perplexity",
+      "location": "San Francisco, California, United States | Remote (United States), California, United States | London, United Kingdom | Belgrade, Serbia | New York City, New York, United States | Dublin, Ireland",
+      "published": "2026-11-13",
+      "salary": "USD 220000.0–405000.0 / 1 YEAR",
+      "annual_midpoint": 312500.0,
+      "skills": [
+        "Amazon Web Services",
+        "CI/CD",
+        "Data pipelines",
+        "Go",
+        "Infrastructure",
+        "Python",
+        "Rust",
+        "TypeScript"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/notion/06c2599d-4dd5-4f97-843f-7194b546f042",
+      "title": "Software Engineer, Web Infrastructure",
+      "employer": "Notion",
+      "location": "San Francisco, California, United States | New York, United States",
+      "published": "2026-11-09",
+      "salary": null,
+      "annual_midpoint": null,
+      "skills": [
+        "Infrastructure",
+        "JavaScript",
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/cohere/39cab400-c976-41d9-9002-880ac6985b64",
+      "title": "Staff Software Engineer, Agentic Analytics",
+      "employer": "Cohere",
+      "location": "United States, San Francisco, California | San Francisco, California, United States | Canada | New York, United States | Ottawa, Ontario, Canada | Toronto, Ontario, Canada | Montreal, Quebec, Canada",
+      "published": "2026-11-09",
+      "salary": "USD 250000.0–325000.0 / 1 YEAR",
+      "annual_midpoint": 287500.0,
+      "skills": [
+        "Analytics",
+        "Google Cloud",
+        "Infrastructure",
+        "Python",
+        "SQL",
+        "Snowflake"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/cohere/735f26a3-9456-49e2-8f84-23804534cfe4",
+      "title": "Software Engineer, GPU Infrastructure",
+      "employer": "Cohere",
+      "location": "Seattle, Washington, United States | Canada | New York, United States | California",
+      "published": "2026-11-06",
+      "salary": "USD 175000.0–325000.0 / 1 YEAR",
+      "annual_midpoint": 250000.0,
+      "skills": [
+        "Go",
+        "Infrastructure",
+        "Kubernetes",
+        "Linux",
+        "Machine learning",
+        "Python"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/ramp/6511d68f-b65d-4499-962f-7e2f75eabe3f",
+      "title": "Software Engineer, Frontend",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ), New York City, NY, USA | Remote (Canada), Canada | San Francisco, CA, San Fransisco, California, USA | Remote (US), United States | Miami, FL, Florida, USA",
+      "published": "2026-11-04",
+      "salary": "USD 200000.0–310000.0 / 1 YEAR",
+      "annual_midpoint": 255000.0,
+      "skills": [
+        "Infrastructure",
+        "JavaScript",
+        "React",
+        "TypeScript",
+        "UX"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/notion/f524ef6b-6a8a-4d73-b7ff-eac85bd6c887",
+      "title": "Software Engineer, Growth",
+      "employer": "Notion",
+      "location": "San Francisco, California, United States | New York, United States",
+      "published": "2026-11-04",
+      "salary": null,
+      "annual_midpoint": null,
+      "skills": [
+        "A/B testing",
+        "Customer research",
+        "Experimentation",
+        "React",
+        "Roadmap"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/Perplexity/f45ba174-7e99-4743-9d19-6e4d3e196458",
+      "title": "Member of Technical Staff (Software Engineer, Acceleration)",
+      "employer": "Perplexity",
+      "location": "San Francisco, California, United States | New York City, New York, United States",
+      "published": "2026-10-31",
+      "salary": "USD 250000.0–405000.0 / 1 YEAR",
+      "annual_midpoint": 327500.0,
+      "skills": [
+        "Data pipelines",
+        "Distributed systems",
+        "Experimentation",
+        "Go",
+        "Infrastructure",
+        "Machine learning",
+        "Python",
+        "Rust"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/Perplexity/3f800e42-7c48-4f9a-9b12-43ee23e52516",
+      "title": "Member of Technical Staff (Software Engineer, API Platform)",
+      "employer": "Perplexity",
+      "location": "San Francisco, California, United States | Seattle, Washington, United States | New York City, New York, United States | Toronto, Ontario, Canada",
+      "published": "2026-10-31",
+      "salary": "USD 220000.0–405000.0 / 1 YEAR",
+      "annual_midpoint": 312500.0,
+      "skills": [
+        "Analytics",
+        "CI/CD",
+        "Distributed systems",
+        "Go",
+        "Infrastructure",
+        "Kubernetes",
+        "Python",
+        "Rust"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/openai/b6e0d9c6-a5ad-4d27-ad67-fde760e277b6",
+      "title": "Software Engineer, Infranomics",
+      "employer": "OpenAI",
+      "location": "San Francisco, California, United States | New York City, New York, United States | Seattle, Washington, United States",
+      "published": "2026-10-29",
+      "salary": "USD 385000.0–445000.0 / 1 YEAR",
+      "annual_midpoint": 415000.0,
+      "skills": [
+        "Analytics",
+        "Data pipelines",
+        "Distributed systems",
+        "Forecasting",
+        "Infrastructure",
+        "Kubernetes",
+        "Roadmap"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/Perplexity/886f4ab3-e691-45ed-b2db-069edf6f5413",
+      "title": "Member of Technical Staff (Software Engineer, GPU Cluster Infrastructure)",
+      "employer": "Perplexity",
+      "location": "San Francisco, California, United States | Remote (United States), California, United States | London, United Kingdom | Toronto | Seattle, Washington, United States | New York City, New York, United States | Dublin, Ireland",
+      "published": "2026-10-28",
+      "salary": "USD 250000.0–485000.0 / 1 YEAR",
+      "annual_midpoint": 367500.0,
+      "skills": [
+        "Amazon Web Services",
+        "C++",
+        "Distributed systems",
+        "Go",
+        "Google Cloud",
+        "Infrastructure",
+        "Kubernetes",
+        "Machine learning",
+        "Roadmap",
+        "Rust"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/openai/191e42f8-cd62-4082-8f72-505c26505e67",
+      "title": "Full Stack Software Engineer, Monetization Platform",
+      "employer": "OpenAI",
+      "location": "San Francisco, California, United States | New York City, New York, United States",
+      "published": "2026-10-23",
+      "salary": "USD 266000.0–445000.0 / 1 YEAR",
+      "annual_midpoint": 355500.0,
+      "skills": [
+        "Distributed systems",
+        "Experimentation",
+        "Roadmap"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/ramp/09360e92-fc95-4ba6-9611-dfefd60b13ce",
+      "title": "Software Engineer, Forward Deployed, Enterprise Product",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ), New York City, NY, USA | San Francisco, CA, San Fransisco, California, USA",
+      "published": "2026-10-22",
+      "salary": "USD 189000.0–330000.0 / 1 YEAR",
+      "annual_midpoint": 259500.0,
+      "skills": [
+        "Infrastructure",
+        "Roadmap"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/openai/dd9c7c04-7181-4c65-9c6a-0e04313e3707",
+      "title": "Principal Software Engineer, Productivity",
+      "employer": "OpenAI",
+      "location": "New York City, New York, United States",
+      "published": "2026-10-22",
+      "salary": "USD 459000.0–536000.0 / 1 YEAR",
+      "annual_midpoint": 497500.0,
+      "skills": [
+        "Infrastructure"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/openai/551b0d0d-46c2-42fb-bb05-46e2fba8d4db",
+      "title": "Software Engineer, Identity Infrastructure",
+      "employer": "OpenAI",
+      "location": "San Francisco, California, United States | New York City, New York, United States | Seattle, Washington, United States",
+      "published": "2026-10-22",
+      "salary": "USD 230000.0–325000.0 / 1 YEAR",
+      "annual_midpoint": 277500.0,
+      "skills": [
+        "Distributed systems",
+        "Go",
+        "Infrastructure",
+        "Python",
+        "Rust"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/Perplexity/06dcd116-2b07-4f40-869e-06ed540f7614",
+      "title": "Member of Technical Staff, (Software Engineer, Experience)",
+      "employer": "Perplexity",
+      "location": "San Francisco, California, United States | New York City, New York, United States",
+      "published": "2026-10-22",
+      "salary": "USD 220000.0–405000.0 / 1 YEAR",
+      "annual_midpoint": 312500.0,
+      "skills": [
+        "CSS",
+        "Product design",
+        "React",
+        "TypeScript"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/ramp/c0a71032-1efb-40dc-b1e8-aa0f30cd5961",
+      "title": "Software Engineer, Backend, Accounting",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ), New York City, NY, USA | San Francisco, CA, San Fransisco, California, USA",
+      "published": "2026-10-21",
+      "salary": "USD 172000.0–280000.0 / 1 YEAR",
+      "annual_midpoint": 226000.0,
+      "skills": [
+        "Accounting",
+        "Infrastructure",
+        "System design"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/ramp/b7514711-8a29-4bd2-a97a-967be14e336f",
+      "title": "Software Engineer, Backend, AI Spend Management",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ), New York City, NY, USA",
+      "published": "2026-10-20",
+      "salary": "USD 204000.0–280000.0 / 1 YEAR",
+      "annual_midpoint": 242000.0,
+      "skills": [
+        "Accounting",
+        "Infrastructure",
+        "System design"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/ramp/47a75895-24af-49b7-9858-1be0ec0e7c71",
+      "title": "Software Engineer, Backend, Accounts Receivable",
+      "employer": "Ramp",
+      "location": "New York, NY (HQ), New York City, NY, USA",
+      "published": "2026-10-20",
+      "salary": "USD 204000.0–280000.0 / 1 YEAR",
+      "annual_midpoint": 242000.0,
+      "skills": [
+        "Accounting",
+        "Infrastructure",
+        "System design"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/openai/341a5ad4-9134-4bad-88e1-2ce0f70bf519",
+      "title": "Software Engineer, Backend — Dots",
+      "employer": "OpenAI",
+      "location": "New York City, New York, United States",
+      "published": "2026-10-19",
+      "salary": "USD 347000.0–385000.0 / 1 YEAR",
+      "annual_midpoint": 366000.0,
+      "skills": [
+        "Data modeling",
+        "Distributed systems",
+        "Infrastructure"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/notion/8c0bf773-e536-45c9-9a6c-8ee478148cc8",
+      "title": "Software Engineer, Developer Platform",
+      "employer": "Notion",
+      "location": "San Francisco, California, United States | New York, United States",
+      "published": "2026-10-19",
+      "salary": null,
+      "annual_midpoint": null,
+      "skills": [
+        "Infrastructure",
+        "Product strategy",
+        "TypeScript",
+        "User research"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/Perplexity/f3814af2-55a3-49a5-b0cb-67199a2a45fb",
+      "title": "Member of Technical Staff (Software Engineer, Enterprise Agent Evals & Efficiency)",
+      "employer": "Perplexity",
+      "location": "San Francisco, California, United States | Seattle, Washington, United States | New York City, New York, United States",
+      "published": "2026-10-19",
+      "salary": "USD 220000.0–405000.0 / 1 YEAR",
+      "annual_midpoint": 312500.0,
+      "skills": [
+        "Experimentation",
+        "Go",
+        "Infrastructure",
+        "Machine learning",
+        "Python",
+        "Rust",
+        "System design"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/openai/dbe79b89-e593-44b3-8aec-c667f7134445",
+      "title": "Software Engineer, Full Stack — Dots",
+      "employer": "OpenAI",
+      "location": "New York City, New York, United States",
+      "published": "2026-10-16",
+      "salary": "USD 347000.0–385000.0 / 1 YEAR",
+      "annual_midpoint": 366000.0,
+      "skills": [
+        "Data modeling",
+        "Machine learning",
+        "Product development"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/Perplexity/63785f62-07ac-4dc5-8f68-57779dddb1f3",
+      "title": "Member of Technical Staff (Software Engineer, Enterprise Trust & Governance)",
+      "employer": "Perplexity",
+      "location": "San Francisco, California, United States | London, United Kingdom | Seattle, Washington, United States | New York City, New York, United States | Dublin, Ireland | Toronto, Ontario, Canada",
+      "published": "2026-10-16",
+      "salary": "USD 220000.0–405000.0 / 1 YEAR",
+      "annual_midpoint": 312500.0,
+      "skills": [
+        "Amazon Web Services",
+        "Analytics",
+        "Go",
+        "Infrastructure",
+        "Kubernetes",
+        "Python",
+        "Rust",
+        "System design"
+      ]
+    },
+    {
+      "url": "https://jobs.ashbyhq.com/cohere/14aef6d9-763e-4f56-a498-206fb31dd0c6",
+      "title": "Senior/Staff Software Engineer (Back-End), Inference",
+      "employer": "Cohere",
+      "location": "Canada | San Francisco, California, United States | United States, San Francisco, California | New York, United States | Ottawa, Ontario, Canada | Toronto, Ontario, Canada | Montreal, Quebec, Canada",
+      "published": "2026-10-15",
+      "salary": "USD 205000.0–315000.0 / 1 YEAR",
+      "annual_midpoint": 260000.0,
+      "skills": [
+        "C++",
+        "Distributed systems",
+        "Go",
+        "Infrastructure",
+        "Java",
+        "Python",
+        "Rust"
+      ]
+    }
+  ]
+}
