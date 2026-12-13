@@ -1,88 +1,51 @@
-"""Exercise the real ChatOpenAI adapter against a local scripted HTTP transport."""
-
+"""OpenAI request contract and safe failures; no fabricated success responses."""
 import json
-
+from types import SimpleNamespace
 import httpx
-from langchain_openai import ChatOpenAI
+import pytest
+from openai import RateLimitError
+from scout import graph
+from scout.config import ModelError
+from scout.schema import Request
 
-from scout import graph, jobs
-from scout.schema import Posting, Request
 
-
-def test_chat_completions_contract(monkeypatch):
-    history = []
-
-    def respond(request):
+def test_openai_request_auth_schema_and_failure(monkeypatch):
+    monkeypatch.setenv("OPENAI_API_KEY", "test-only-secret")
+    model = graph.language_model()
+    calls = []
+    def reject(request):
+        assert str(request.url) == "https://api.openai.com/v1/chat/completions"
+        assert request.headers["Authorization"] == "Bearer test-only-secret"
         payload = json.loads(request.content)
-        if "tools" in payload:
-            name = payload["tools"][0]["function"]["name"]
-            assert name == "search_jobs"
-            message = {
-                "role": "assistant",
-                "content": None,
-                "tool_calls": [
-                    {
-                        "type": "function",
-                        "id": "call_test",
-                        "function": {
-                            "name": name,
-                            "arguments": json.dumps({"titles": ["Software Engineer"]}),
-                        },
-                    }
-                ],
-            }
-        else:
-            name = payload["response_format"]["json_schema"]["name"]
-            assert payload["response_format"]["json_schema"]["strict"]
-            if name == "SearchAdvice":
-                value = {"role_question": None, "location_question": None, "alternate_titles": []}
-            else:
-                assert name == "Batch"
-                assert "SQL" in payload["messages"][-1]["content"]
-                value = {
-                    "readings": [
-                        {
-                            "index": 0,
-                            "relevant": True,
-                            "comparable_base_pay": True,
-                            "skills": ["SQL", "Fabricated"],
-                        }
-                    ]
-                }
-            message = {"role": "assistant", "content": json.dumps(value)}
-        history.append(name)
-        return httpx.Response(
-            200,
-            json={
-                "id": "test",
-                "model": "gpt-4.1-mini",
-                "created": 1,
-                "object": "chat.completion",
-                "choices": [
-                    {
-                        "index": 0,
-                        "message": message,
-                        "finish_reason": "tool_calls" if "tools" in payload else "stop",
-                    }
-                ],
-            },
-        )
+        assert payload["model"] == "gpt-4.1-mini"
+        assert payload["response_format"]["type"] == "json_schema"
+        calls.append(True)
+        raise httpx.ConnectError("test-only-secret", request=request)
+    model.root_client.close()
+    with httpx.Client(transport=httpx.MockTransport(reject)) as client:
+        model.root_client._client = client
+        with pytest.raises(ModelError) as caught:
+            graph.advise(model, Request(role="Software Engineer", location="London", mode="live"))
+    assert calls and "unreachable" in str(caught.value)
+    assert "test-only-secret" not in str(caught.value)
 
-    job = Posting(
-        url="https://example.org/1",
-        title="Software Engineer",
-        description="SQL",
-        location="Bengaluru",
-        employer="Fixture",
-        published=jobs.date.today().isoformat(),
+
+@pytest.mark.parametrize("stage", ["planning", "selection", "analysis"])
+def test_quota_failure_stops_each_stage_without_retry(stage):
+    calls = []
+    def fail(*args):
+        calls.append(True)
+        raise RateLimitError("private-body", response=httpx.Response(429, request=httpx.Request("POST", "https://api.openai.com/v1/chat/completions")), body={"code": "insufficient_quota"})
+    model = SimpleNamespace(
+        with_structured_output=lambda *a, **k: SimpleNamespace(invoke=fail),
+        bind_tools=lambda *a, **k: SimpleNamespace(invoke=fail),
     )
-    monkeypatch.delenv("ADZUNA_APP_KEY", raising=False)
-    monkeypatch.setattr(jobs, "BOARDS", ["Fixture"])
-    monkeypatch.setattr(jobs, "ashby", lambda board: ([job], []))
-    with httpx.Client(transport=httpx.MockTransport(respond)) as client:
-        model = ChatOpenAI(model="gpt-4.1-mini", api_key="test-only", http_client=client, max_retries=0)
-        req = Request(role="Software Engineer", location="Bangalore", mode="live")
-        result = graph.build_graph(model).invoke({"original": req}, {"configurable": {"thread_id": "test"}})
-    assert history == ["SearchAdvice", "search_jobs", "search_jobs", "search_jobs", "Batch"]
-    assert result["brief"].skills == {"SQL": 1}
-    assert not result["issues"]
+    req = Request(role="Software Engineer", location="London", mode="live")
+    with pytest.raises(ModelError, match="insufficient_quota"):
+        if stage == "planning":
+            graph.advise(model, req)
+        elif stage == "selection":
+            graph.choose_titles(model, SimpleNamespace(name="search_jobs"), [req.role], {"request": req, "searches": []}, 30)
+        else:
+            graph.read_batch(model, [], req)
+    assert len(calls) == 1

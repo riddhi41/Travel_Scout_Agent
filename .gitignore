@@ -1,6 +1,10 @@
 __pycache__/
 *.py[cod]
 .venv/
+venv/
+env/
+.env
+.env.*
 .env*
 !.env.example
 .pytest_cache/
@@ -10,4 +14,7 @@ tmp/
 .ruff_cache/
 .idea/
 .vscode/
-!Walkthrough.mp4
+node_modules/
+.mypy_cache/
+.DS_Store
+Thumbs.db

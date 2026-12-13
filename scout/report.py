@@ -1,7 +1,7 @@
 import math
 import re
 from collections import Counter
-from datetime import date
+from datetime import UTC, date, datetime
 
 from .schema import Brief, Evidence, Insight, Outlook, Pay, Recommendations, RunNotes
 
@@ -23,7 +23,16 @@ def evidence(job, skills, currency, comparable=True):
         ):
             midpoint = (lo + hi) * FACTORS[job.period] / 2
     return Evidence(
-        **job.model_dump(include={"url", "title", "employer", "location", "published"}),
+        **job.model_dump(
+            include={"url", "title", "employer", "location", "published", "source", "source_id"}
+        ),
+        salary_currency=job.currency,
+        original_low=lo,
+        original_high=hi,
+        original_period=job.period,
+        annual_base_midpoint=(lo + hi) * FACTORS[job.period] / 2
+        if comparable and job.period in FACTORS and lo and hi and 0 < lo <= hi < 1e10
+        else None,
         salary=salary,
         annual_midpoint=midpoint,
         skills=skills,
@@ -55,7 +64,15 @@ def report(state):
     n = len(rows)
     employers = [r.employer for r in rows if r.employer != "Unknown"]
     companies = counts(employers)
-    recent = sum((today - date.fromisoformat(r.published)).days < 7 for r in rows)
+
+    def age(row):
+        try:
+            return (today - date.fromisoformat(row.published)).days
+        except ValueError:
+            return None
+
+    recent = sum(age(r) is not None and 0 <= age(r) < 7 for r in rows)
+    unknown_dates = sum(age(r) is None for r in rows)
     skills = counts(s for r in rows for s in sorted(set(r.skills)))
     with_skills = sum(bool(r.skills) for r in rows)
     disclosed = sum(r.salary is not None for r in rows)
@@ -70,8 +87,47 @@ def report(state):
         median=percentile(salaries, 0.5),
         p75=percentile(salaries, 0.75),
     )
+    pay_by_currency = {}
+    for code in sorted({r.salary_currency for r in rows if r.salary_currency}):
+        values = sorted(
+            r.annual_base_midpoint
+            for r in rows
+            if r.salary_currency == code and r.annual_base_midpoint is not None
+        )
+        disclosed_currency = sum(r.salary is not None and r.salary_currency == code for r in rows)
+        pay_by_currency[code] = Pay(
+            currency=code,
+            disclosed=disclosed_currency,
+            disclosure_pct=round(100 * disclosed_currency / n, 1) if n else None,
+            comparable=len(values),
+            p25=percentile(values, 0.25),
+            median=percentile(values, 0.5),
+            p75=percentile(values, 0.75),
+        )
     band = f"{req.currency} {pay.p25:,}–{pay.p75:,} per year" if k >= 3 else None
     notes = list(dict.fromkeys(state["issues"]))
+    geo = plan.resolved_location
+    if geo:
+        notes.append(
+            f"Requested location preserved as '{plan.location}'. Resolved geography is {geo.display_name} ({geo.source})."
+        )
+        if geo.note:
+            notes.append(geo.note)
+    notes.append("No nearby areas were added. Search broadening changes titles and dates only.")
+    if len(pay_by_currency) > 1 or any(code != req.currency for code in pay_by_currency):
+        notes.append(
+            "No exchange-rate conversion was used. Additional currencies are reported separately, and the recommendation uses only the selected currency."
+        )
+    if unknown_dates:
+        notes.append(
+            f"{unknown_dates} postings have no usable published date. Date-window membership is unverified."
+        )
+    if any(not j.description for j in state["jobs"]) and state["request"].mode == "live":
+        notes.append("Some descriptions are missing. Skill extraction is incomplete.")
+    if n < len(state["jobs"]):
+        notes.append(
+            f"Model screening excluded {len(state['jobs']) - n} candidates after fetching. Search sufficiency was evaluated before screening."
+        )
     limited = (
         bool(notes)
         or n < plan.target
@@ -92,7 +148,7 @@ def report(state):
         notes.append("Salary recommendation withheld. At least three comparable ranges are needed.")
     if state["source"] == "Adzuna":
         notes.append(
-            "Adzuna location filter and annual salary fields assumed. Predicted salaries excluded."
+            "Adzuna country is selected from the resolved geography. Returned locations are filtered again. Annual salary fields are assumed, and predicted salaries are excluded."
         )
     else:
         notes.append(
@@ -124,7 +180,19 @@ def report(state):
         else "No supported skills identified."
     )
     findings = [
-        Insight(dimension=d, finding=f, postings=m, confidence=confidence(m, m / max(n, 1), limited))
+        Insight(
+            dimension=d,
+            finding=f,
+            postings=m,
+            confidence=confidence(m, m / max(n, 1), limited),
+            evidence=[
+                r
+                for r in rows
+                if d == "Demand"
+                or (d == "Compensation" and r.annual_midpoint is not None)
+                or (d == "Skills" and r.skills)
+            ],
+        )
         for d, f, m in [
             ("Demand", demand, n),
             ("Compensation", salary, k),
@@ -172,6 +240,7 @@ def report(state):
         employers=companies,
         posted_last_7_days=recent,
         pay=pay,
+        pay_by_currency=pay_by_currency,
         skills=skills,
         recommendations=Recommendations(title=title, salary_band=band, skills=list(skills)[:3]),
         outlook=outlook,
@@ -184,6 +253,13 @@ def report(state):
             as_of=state["as_of"],
             analysed=n,
             assumptions=notes,
+            retrieved=state.get("retrieved", len(state["jobs"])),
+            unique=len(state["jobs"]),
+            retries=max(0, len(state["searches"]) - 1),
+            resolved=req,
+            limitations=notes,
+            resolved_location=geo,
+            generated_at=datetime.now(UTC).isoformat(),
         ),
         evidence=rows,
     )
@@ -211,6 +287,24 @@ def markdown(brief):
             clean(i.finding),
             "",
         ]
+        links = [f"[{clean(r.employer)}]({r.url})" for r in i.evidence if r.url]
+        if links:
+            lines += ["Supporting postings — " + ", ".join(links), ""]
+    if brief.pay_by_currency:
+        lines += [
+            "## Pay by currency",
+            "",
+            "All amounts below are annual range midpoints. No currency conversion.",
+            "",
+        ]
+        for code, pay in brief.pay_by_currency.items():
+            values = (
+                f"median {pay.median:,}, middle 50% {pay.p25:,}–{pay.p75:,}"
+                if pay.median is not None
+                else "no comparable complete ranges"
+            )
+            lines.append(f"- {code} — {values} · {pay.comparable} comparable postings")
+        lines.append("")
     lines += [
         "## Recommendations",
         "",
@@ -227,6 +321,12 @@ def markdown(brief):
         f"- Request — {clean(log.original.role)}, {clean(log.original.location)}",
         f"- Filters — {log.original.seniority}, {log.original.workplace}, {log.original.currency}",
     ]
+    lines += [
+        f"- Retrieved matching rows (including repeats) — {log.retrieved}",
+        f"- Unique candidates before screening — {log.unique}",
+        f"- Unique postings analysed — {log.analysed}",
+        f"- Additional search attempts — {log.retries}",
+    ]
     if not log.questions:
         lines.append("- No clarification needed.")
     for item in log.questions:
@@ -239,7 +339,7 @@ def markdown(brief):
     lines += ["", "## Posting evidence", ""]
     for r in brief.evidence:
         lines.append(
-            f"- [{clean(r.title)}]({r.url}) · {clean(r.employer)} · {r.published} · "
+            f"- {(f'[{clean(r.title)}]({r.url})' if r.url else clean(r.title))} · {clean(r.employer)} · {r.published} · "
             f"{clean(r.salary or 'Pay unavailable')} · {clean(', '.join(r.skills) or 'No skills extracted')}"
         )
     return "\n".join(lines) + "\n"

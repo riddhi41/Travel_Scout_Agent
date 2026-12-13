@@ -1,6 +1,7 @@
 import re
 
 ALIASES = {
+    "Roadmap": ["roadmapping"],
     "PostgreSQL": ["postgres", "postgre sql"],
     "JavaScript": ["js", "java script"],
     "TypeScript": ["ts"],
@@ -65,7 +66,6 @@ for name in [
     "UI design",
     "Product strategy",
     "Product management",
-    "Roadmapping",
     "Experimentation",
     "Agile",
     "Scrum",
@@ -97,7 +97,7 @@ for name in [
     "Go-to-market",
     "Product analytics",
 ]:
-    ALIASES[name] = []
+    ALIASES.setdefault(name, [])
 
 NAMES = {a.casefold(): k for k, aliases in ALIASES.items() for a in [k, *aliases]}
 PATTERN = re.compile(
@@ -115,5 +115,5 @@ def canonical(names):
     for name in names:
         name = name.strip()
         if name and len(name) <= 50:
-            cleaned[name.casefold()] = NAMES.get(name.casefold(), name)
+            cleaned[name.casefold()] = NAMES.get(name.casefold(), name.casefold())
     return sorted(set(cleaned.values()))

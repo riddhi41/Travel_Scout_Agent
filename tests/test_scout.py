@@ -140,10 +140,10 @@ def test_parallel_model_and_validated_evidence(monkeypatch):
     assert b.skills == {"PostgreSQL": 225} and len(b.evidence) == 225
 
 
-def test_failed_model_falls_back():
+def test_failed_model_stops_without_keyword_fallback():
     req = Request(role="Software Engineer", location="New York", mode="live")
-    out = graph.read_batch(object(), [job()], req)
-    assert out["issues"] and out["evidence"][0].skills == ["PostgreSQL", "SQL"]
+    with pytest.raises(graph.ModelError, match="Posting analysis failed"):
+        graph.read_batch(object(), [job()], req)
 
 
 @pytest.mark.parametrize("failure", ["rate_limit", "timeout", "server"])

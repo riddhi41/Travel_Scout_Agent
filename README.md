@@ -2,7 +2,7 @@
 
 Scout turns a role and location into a hiring brief with source links. It reports posting volume, recent demand, leading employers, salary disclosure, annual pay quartiles and skill frequency. Download Markdown for a client or JSON for further analysis.
 
-[Design notes](WRITEUP.md) · [Clear example](samples/clear/brief.md) · [Clarified example](samples/ambiguous/brief.md) · [Narrated walkthrough](Walkthrough.mp4)
+[Dynamic search verification](DYNAMIC-UPGRADE.md) ? [Core implementation](IMPLEMENTATION.md) ? [Design notes](WRITEUP.md) · [Clear example](samples/clear/brief.md) · [Clarified example](samples/ambiguous/brief.md) · [Narrated walkthrough](Walkthrough.mp4)
 
 ![Scout hiring form](docs/scout.png)
 
@@ -35,34 +35,68 @@ Open [the app](http://127.0.0.1:8000) or [the API playground](http://127.0.0.1:8
 
 ## Choose a data source
 
-The top-right selector defaults to **Snapshot**. It runs the graph with deterministic matching and saved skill mentions. It makes no model calls. The bundled dataset contains 1,590 real listings collected on 12 December 2026 from the public [Ashby Job Postings API](https://developers.ashbyhq.com/docs/public-job-posting-api) for Cohere, Linear, Notion, OpenAI, Perplexity, Ramp and Replit. The snapshot omits full descriptions. These employers disproportionately represent higher-paying US technology firms.
+New browser sessions default to **Live search**. A saved choice is respected. **Snapshot** runs the graph with deterministic matching and saved skill mentions. It makes no model calls. The bundled dataset contains 1,590 real listings collected on 12 December 2026 from the public [Ashby Job Postings API](https://developers.ashbyhq.com/docs/public-job-posting-api) for Cohere, Linear, Notion, OpenAI, Perplexity, Ramp and Replit. The snapshot omits full descriptions. These employers disproportionately represent higher-paying US technology firms.
 
-**Live search** fetches current listings from these boards without credentials. For model-assisted search and analysis, copy `.env.example` to `.env`, set `OPENAI_API_KEY`, restart the server and select **Live search**. The configured chat model must support tool calls and structured output. The default is `gpt-4.1-mini`. Requests and up to 4,000 characters per job description are sent to the provider. Charges may apply. Without a key, live mode uses the same deterministic analysis as the snapshot.
+**Live search** uses current Adzuna or public Ashby data and the configured AI provider for planning, tool selection, and posting analysis. Up to 4,000 characters per posting description are sent to the configured model. Failed live model requests produce clear errors; they do not substitute mock postings, keyword analysis, or Snapshot results. **Snapshot** remains an explicitly selected offline mode.
 
-To search a broader market, set both `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` and choose `ADZUNA_COUNTRY` in the same file. This replaces the live board source with [Adzuna job search](https://developer.adzuna.com/docs/search). Use `in` for India, `us` for the United States, or another code listed in `scout/jobs.py`. Match the currency dropdown to the market. Adzuna uses the first 50 results per selected title per round and may supply only a description excerpt. Keep credentials out of source control.
+### Groq configuration
+
+The default provider is Groq. Create a private key in the [Groq console](https://console.groq.com/keys) and set the project-root `.env`:
+
+```dotenv
+LLM_PROVIDER=groq
+GROQ_API_KEY=your_groq_api_key_here
+GROQ_MODEL=openai/gpt-oss-20b
+```
+
+The existing `langchain-openai` client uses Groq's OpenAI-compatible endpoint at `https://api.groq.com/openai/v1`. It sends only `GROQ_API_KEY` to Groq; stored OpenAI or Ollama keys are not used for Groq requests. No new SDK, local model download, or UI redesign is needed. `run.cmd` starts the web application directly.
+
+The default model supports tool calling and strict JSON-schema responses, followed by the existing Pydantic and evidence validation. Planning, tool selection, and structured analysis are separate requests. Groq analysis uses two postings per batch and two graph workers (streaming reserves one worker for progress events) to fit smaller account limits. Groq requests share a process-wide limiter of four requests per minute without bursts. Each request caps output at 2,048 tokens, with low reasoning effort for GPT-OSS models. The SDK retries transient failures up to twice and honors supported retry headers; exhausted limits still produce explicit errors. A free account is rate limited, not unlimited. Large runs take longer (for example, 50 postings require about 25 analysis calls) and may still require waiting for account allowances to reset. This pacing limits requests, not exact token usage; account-wide usage by other applications also counts.
+
+OpenAI remains an explicit option: set `LLM_PROVIDER=openai`, `OPENAI_API_KEY`, and optionally `OPENAI_MODEL` (default `gpt-4.1-mini`). Provider selection never silently falls back to another API, keyword analysis, or mock results. Existing Ollama settings are ignored. Missing keys, authentication failures, unavailable models, quota/rate limits, oversized requests, and network failures produce safe errors. Snapshot and saved examples remain available independently.
+
+After editing `.env`, restart the application. See the [verification report](INTEGRATION-VERIFICATION.md) for actual request results. Provider references: [OpenAI compatibility](https://console.groq.com/docs/openai), [structured outputs](https://console.groq.com/docs/structured-outputs), and [account limits](https://console.groq.com/docs/rate-limits).
+
+To search a broader market, set both `ADZUNA_APP_ID` and `ADZUNA_APP_KEY` in the same file. This replaces the live board source with [Adzuna job search](https://developer.adzuna.com/docs/search). The country endpoint is selected from each resolved request. An old `ADZUNA_COUNTRY` variable is ignored. Unsupported markets return an explicit limitation. Adzuna uses up to 50 results per selected title per round and may provide only a description excerpt. Keep credentials out of source control.
+
+The web app and standalone integrations load the project-root `.env` with `python-dotenv`; existing process environment values take precedence. `.env.example` contains placeholders only, and `.env` is ignored by Git. Missing selected-provider credentials appear explicitly in configuration issues and block live runs. If both Adzuna values are blank, public Ashby retrieval remains available with an explicit configuration notice. A partial Adzuna configuration returns a missing-variable error instead of switching providers. Failed live calls never select the saved snapshot.
+
+To make real API requests and print only credential-presence flags, result counts and safe failure categories, run `python -m scout.verify_integrations` (Windows: `.\.venv\Scripts\python.exe -m scout.verify_integrations`). It checks the selected model's structured output, tool calling and batch schema, Adzuna search, and all seven Ashby boards. Add `--model-only` to test only the configured model. A nonzero exit means at least one check failed or only partially passed. Ordinary `pytest` tests disable `.env` loading and do not verify live service availability. See [the live verification report](INTEGRATION-VERIFICATION.md).
+
+Roles and locations are free text. GeoNames supplies city aliases, countries and administrative regions. Original input and resolved geography are stored separately. Ambiguous names prompt for clarification. A dominant city match requires at least five times the next candidate's population, and that assumption appears in the report. States and regions require a scope confirmation. Unlisted localities and named metropolitan areas can be searched with an explicit country, using exact location labels from postings and an explicit limitation. Their boundaries are not inferred. Read [data provenance and attribution](data/README.md).
+
+The form supports Entry Level, Junior, Mid-Level, Senior, Lead, Director, Executive and Any. Workplace filtering distinguishes Remote, Hybrid and On-site. Structured fields, explicit text and experience requirements are used. Unknown classifications are excluded when a preference is selected.
+
+Only advertised salaries in the selected currency support the recommendation. Additional currencies are shown in separate sections. There is no exchange-rate conversion. Search broadening retains the geographic scope and changes titles or date ranges, with at most two additional attempts.
+
+Progress is streamed from actual graph node starts. Pay analysis and skill extraction occur together in each batch. Opening a sample or a history entry reads the saved report without fetching jobs.
 
 ## How it works
 
 ```mermaid
 flowchart LR
-  A[Intake] --> B{Clear request?}
-  B -->|No| C[Clarify and interrupt]
+  A[Intake] --> B{Validate request}
+  B -->|Unclear| C[Clarify and interrupt]
   C -->|Resume| B
-  B -->|Review enabled| D[Edit plan and interrupt]
-  D -->|Resume| E[Search and deduplicate]
-  B -->|Clear, no review| E
-  E -->|Below target, fewer than 3 rounds| E
-  E -->|Ready| F[Dispatch]
-  F -->|Send batches of 24| G[Analyse]
+  B -->|Clear| P[Plan search]
+  P -->|Review enabled| D[Edit plan and interrupt]
+  D -->|Resume| E[Fetch]
+  P -->|Skip review| E
+  E --> U[Deduplicate]
+  U --> V{Evaluate results}
+  V -->|Below target and retries remain| R[Broaden]
+  R --> E
+  V -->|Enough or exhausted| F[Dispatch]
+  F -->|Send analysis batches| G[Analyse]
   G --> H[Validate brief]
   F -->|Empty| H
 ```
 
-- [Graph](scout/graph.py) owns routing. The model can suggest synonyms and call a LangChain tool with a subset of approved titles. The primary title stays required. Plan defaults are 25 postings over 30 days. Two expansions can double then quadruple the period, capped at 365 days. Location and explicit filters stay fixed.
-- [Sources](scout/jobs.py) filter title tokens, seniority, location, dates and workplace. The newest row wins on duplicate URL or identical normalized employer, title and location. A timeout, rate limit or server error gets one bounded transport retry. A long Retry-After defers that call. Search failures appear in run notes.
-- [Analysis](scout/graph.py) validates a structured model result for every batch index. Each extracted skill must occur in the supplied excerpt. The graph retries invalid output once before a labeled fallback. Model screening can reduce the sample after the search threshold is met.
+- [Graph](scout/graph.py) owns routing. The model can suggest synonyms and call a LangChain tool with a subset of approved titles. The primary title stays required when the model chooses a search. After earlier results the model can decline further tool calls, with that decision disclosed. Plan defaults are 25 postings over 30 days. Two expansions can double then quadruple the period, capped at 365 days. Location and explicit filters stay fixed.
+- [Sources](scout/jobs.py) filter title tokens, seniority, location, dates and workplace. Source IDs are retained. The newest row wins on duplicate source ID, URL or identical normalized employer, title and location. A timeout, rate limit or server error gets one bounded transport retry. A long Retry-After defers that call. Search failures appear in run notes.
+- [Analysis](scout/graph.py) validates a structured model result for every batch index. Each extracted skill must occur in the supplied excerpt. The graph retries invalid output once and stops with an explicit error if validation still fails. Model screening can reduce the sample after the search threshold is met.
 - [Reporting](scout/report.py) calculates metrics in Python and validates a [Pydantic brief](scout/schema.py). Both exports use the same object. Disclosure includes partial pay. Comparable pay requires an ordered, positive, complete base range in the chosen currency. Annualize hourly, weekly and monthly figures by 2,080, 52 and 12 respectively. No FX conversion. Adzuna predictions are excluded. Percentiles use linear interpolation over annual midpoints. The recommended band is the middle 50%, withheld below three comparable postings.
-- [Server](app.py) validates answers and checks each pause token before passing `Command(resume=...)` to the original thread. Completed checkpoints are deleted. Interrupted threads are in process memory and disappear on restart. Brief history, source and currency preferences live in the browser. Clear history on shared machines.
+- [Server](app.py) validates answers and checks each pause token before passing `Command(resume=...)` to the original thread. A token-checked recovery endpoint restores paused dialogs after browser refresh. Execution failures preserve the checkpoint for retry. Completed checkpoints are deleted. Interrupted threads are in process memory and disappear on restart. Brief history, source and currency preferences live in the browser. Clear history on shared machines.
 
 ## Confidence and hiring outlook
 

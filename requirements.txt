@@ -1,13 +1,13 @@
 langchain==1.2.10
 langchain-core==1.2.17
 langchain-openai==1.1.10
+openai==2.24.0
+tiktoken==0.12.0
 langgraph==1.0.9
 langgraph-checkpoint==4.0.1
 langgraph-prebuilt==1.0.8
 langgraph-sdk==0.3.9
 langsmith==0.7.6
-openai==2.24.0
-tiktoken==0.12.0
 regex==2025.11.3
 httpx==0.28.1
 pydantic==2.12.5
@@ -15,3 +15,4 @@ fastapi==0.129.0
 uvicorn==0.41.0
 python-dotenv==1.2.1
 pytest==9.0.2
+geonamescache==3.0.0
